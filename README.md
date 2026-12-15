@@ -2,7 +2,7 @@
 
 Firmware for a low-cost, tendon-driven anthropomorphic hand that mirrors the wearer's finger motion. Flex sensors on a glove measure finger bend. A microcontroller sends those readings over a 2.4 GHz nRF24L01+ radio link, and a second microcontroller in the forearm drives five servos that pull the tendons of each finger.
 
-I built this for the **Anthropomorphic Robot Arm (ARA)** project in the Bergen Community College STEM Summer Research Program (May–July 2024). The project's aim was an affordable, 3D-printed prosthetic arm. **My role was the control system.** I led the electronics and controls sub-team, which handled wiring, soldering, component bring-up and testing. I wrote all of the firmware in this repository and the project's engineering documentation, including the power budget and test process. The mechanical team designed the 3D-printed arm and hand.
+I built this for the **Anthropomorphic Robot Arm (ARA)** project in the Bergen Community College STEM Summer Research Program (May–July 2024). The project's aim was an affordable, 3D-printed prosthetic arm. Focusing on the control system, I led the electronics and controls sub-team, which handled wiring, soldering, component bring-up and testing. I wrote all of the firmware in this repository and the project's engineering documentation, including the power budget and test process. The mechanical team designed the 3D-printed arm and hand.
 
 The firmware drove the project's 2024 working prototype: an upright, 3D-printed, tendon-driven hand that was demonstrated to the STEM program. A photo of it is on the [program's ARA page](https://sites.google.com/bergen.edu/bergenstem/research/ara).
 
@@ -96,7 +96,7 @@ These are the problems I'd fix first. They're listed openly because they're the 
 - **Open-loop control.** There's no joint-angle feedback. A servo angle doesn't map cleanly to a finger angle because the tendons stretch and go slack, so the hand can't detect or correct tracking error.
 - **One calibration for every finger.** The calibration window is hard-coded and shared by all fingers. Each sensor really needs its own min/max.
 
-## What I'd do next
+## Future Steps
 
 1. **Single-packet protocol** with a sequence number. Measure packet loss and end-to-end latency, from finger motion to servo response.
 2. **Per-finger calibration routine.** The wearer makes a fist and then opens their hand to set each sensor's min and max.
