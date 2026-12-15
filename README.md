@@ -88,8 +88,6 @@ Every environment builds cleanly with the current library versions in `platformi
 
 ## Known issues
 
-These are the problems I'd fix first. They're listed openly because they're the interesting part.
-
 - **Packets aren't labeled by finger.** Each packet carries one value and no finger ID, and the receiver assigns values by loop position. The receiver moves on to the next finger even when no packet was waiting, so whenever the two boards fall out of step, values land on the wrong finger. My 2024 notes (concept #6 in the stage 6 code) spotted the symptom. **Fix:** send all five values in one packet, for example a `struct` of five `uint16_t`. That's 10 bytes, well under the nRF24L01+'s 32-byte payload limit.
 - **The fifth sensor may conflict with I2C on the glove board.** Both five-finger programs start the PCA9685/I2C driver, including the glove transmitter, which has no driver attached. On an Uno, I2C uses A4 and A5, and A4 is also the fifth flex-sensor input on the glove. Starting I2C on the transmitter can enable pull-ups on that pin and skew the fifth finger's reading. **Fix:** only start the servo driver on the receiver, or move the sensor.
 - **Units in the log.** The transmit-time log says "milliseconds", but the value comes from `micros()`.
